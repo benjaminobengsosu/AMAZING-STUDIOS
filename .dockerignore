@@ -1,0 +1,28 @@
+# Build output and dependencies
+node_modules
+.next
+out
+build
+
+# Secrets — these must never be baked into an image
+.env
+.env.*
+!.env.example
+.admin-secret
+.pepper
+.data-key
+
+# Repo and docs
+.git
+.gitignore
+*.md
+*.log
+
+# Deploy files themselves
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Editor / OS
+.DS_Store
+*.tsbuildinfo
