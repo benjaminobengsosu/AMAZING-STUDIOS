@@ -12,9 +12,18 @@ const MIN_PASSWORD_LENGTH = 12;
 const SECRET_FILE = join(process.cwd(), ".admin-secret");
 
 const NEW_HASH_PREFIX = "v2$";
-// Legacy scrypt format produced by scripts/hash-admin-password.mjs:
+// Legacy scrypt format produced by the original generator script:
 // 16-byte salt + 64-byte hash, both hex, no pepper.
 const LEGACY_HASH_PATTERN = /^[0-9a-f]{32}:[0-9a-f]{128}$/i;
+
+/**
+ * Recognises every hash format we accept. The v2 form is `v2$<salt>$<hash>`
+ * and contains no colon at all, so an `includes(":")` test silently rejected
+ * valid hashes and dropped the server into the "not configured" path.
+ */
+function looksLikeHash(value: string): boolean {
+  return value.startsWith(NEW_HASH_PREFIX) || LEGACY_HASH_PATTERN.test(value);
+}
 
 type Credential =
   | { kind: "hash"; stored: string }
@@ -28,7 +37,7 @@ type Credential =
  */
 function readCredential(): Credential | null {
   const envHash = process.env.ADMIN_PASSWORD_HASH?.trim();
-  if (envHash && envHash.includes(":")) {
+  if (envHash && looksLikeHash(envHash)) {
     return { kind: "hash", stored: envHash };
   }
 
@@ -42,7 +51,7 @@ function readCredential(): Credential | null {
     if (raw.length < MIN_PASSWORD_LENGTH) {
       return null;
     }
-    if (raw.startsWith(NEW_HASH_PREFIX) || LEGACY_HASH_PATTERN.test(raw)) {
+    if (looksLikeHash(raw)) {
       return { kind: "hash", stored: raw };
     }
     return { kind: "plaintext", value: raw };
