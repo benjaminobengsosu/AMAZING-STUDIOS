@@ -80,23 +80,7 @@ export default async function HomePage() {
           className={`${container} flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5 py-2.5 text-xs font-medium`}
         >
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-            <a
-              href={`mailto:${content.email}`}
-              className="uppercase underline decoration-white/40 underline-offset-4 transition hover:decoration-white"
-            >
-              {content.email}
-            </a>
-            <span className="hidden text-white/75 sm:inline">|</span>
-            <a
-              href={`tel:${content.phoneHref}`}
-              className="underline decoration-white/40 underline-offset-4 transition hover:decoration-white"
-            >
-              {content.phoneDisplay}
-            </a>
-            <span className="hidden text-white/75 lg:inline">|</span>
-            <span className="hidden text-white/95 lg:inline">
-              {content.availability}
-            </span>
+            <span className="text-white/95">{content.availability}</span>
           </div>
           <a
             href="#contact"
