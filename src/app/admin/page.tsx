@@ -30,7 +30,7 @@ export default async function AdminPage() {
     return (
       <main className="grid min-h-screen place-items-center bg-[#f7f9fc] px-6">
         <div className="w-full">
-          {!isAdminConfigured() && (
+          {!(await isAdminConfigured()) && (
             <p
               role="alert"
               className="mx-auto mb-4 max-w-sm rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"

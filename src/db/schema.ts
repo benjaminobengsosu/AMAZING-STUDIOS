@@ -73,3 +73,26 @@ export const portfolioItems = pgTable(
 export type SiteSetting = typeof siteSettings.$inferSelect;
 export type PortfolioItem = typeof portfolioItems.$inferSelect;
 export type NewPortfolioItem = typeof portfolioItems.$inferInsert;
+
+/**
+ * One-time codes for admin login verification and password reset.
+ * Only the SHA-256 of the code is stored, never the code itself.
+ */
+export const authCodes = pgTable(
+  "auth_codes",
+  {
+    id: integer("id").generatedAlwaysAsIdentity().primaryKey(),
+    purpose: varchar("purpose", { length: 16 }).notNull(), // "login" | "reset"
+    email: varchar("email", { length: 254 }).notNull(),
+    codeHash: varchar("code_hash", { length: 64 }).notNull(),
+    attempts: integer("attempts").notNull().default(0),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    usedAt: timestamp("used_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (table) => [index("auth_codes_email_idx").on(table.email)],
+);
+
+export type AuthCode = typeof authCodes.$inferSelect;
