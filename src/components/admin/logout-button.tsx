@@ -19,7 +19,7 @@ export function LogoutButton() {
       type="button"
       onClick={handleLogout}
       disabled={busy}
-      className="cursor-pointer rounded-full border border-[#DFD6C9] bg-white px-4 py-2 text-sm font-medium text-[#231C18] transition hover:bg-[#F5EFE6] disabled:opacity-60"
+      className="cursor-pointer rounded-full border border-[#cbd5e1] bg-white px-4 py-2 text-sm font-medium text-[#222222] transition hover:bg-[#f8fafc] disabled:opacity-60"
     >
       Sign out
     </button>

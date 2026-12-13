@@ -51,7 +51,7 @@ export function StatusSelect({
         value={status}
         disabled={saving}
         onChange={(event) => handleChange(event.target.value as InquiryStatus)}
-        className="rounded-lg border border-[#DFD6C9] bg-[#FAF7F2] px-2.5 py-1.5 text-sm font-medium text-[#231C18] focus:border-[#C84B24] focus:outline-none focus:ring-2 focus:ring-[#C84B24]/15 disabled:opacity-60"
+        className="rounded-lg border border-[#cbd5e1] bg-[#f7f9fc] px-2.5 py-1.5 text-sm font-medium text-[#222222] focus:border-[#1e88e5] focus:outline-none focus:ring-2 focus:ring-[#1e88e5]/15 disabled:opacity-60"
       >
         {INQUIRY_STATUSES.map((value) => (
           <option key={value} value={value}>

@@ -22,7 +22,7 @@ const emptyForm = {
 };
 
 const inputClass =
-  "w-full rounded-xl border border-[#DFD6C9] bg-[#FAF7F2] px-4 py-2.5 text-sm text-[#231C18] focus:border-[#C84B24] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C84B24]/15";
+  "w-full rounded-xl border border-[#cbd5e1] bg-[#f7f9fc] px-4 py-2.5 text-sm text-[#222222] focus:border-[#1e88e5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1e88e5]/15";
 
 export function PortfolioManager({ items }: { items: Item[] }) {
   const router = useRouter();
@@ -93,14 +93,14 @@ export function PortfolioManager({ items }: { items: Item[] }) {
 
   return (
     <div className="space-y-8">
-      <form onSubmit={handleSubmit} className="rounded-2xl border border-[#E6DDD0] bg-white p-6 sm:p-7">
-        <h2 className="font-display text-base font-bold text-[#231C18]">
+      <form onSubmit={handleSubmit} className="rounded-2xl border border-[#e3e8f0] bg-white p-6 sm:p-7">
+        <h2 className="font-display text-base font-bold text-[#222222]">
           {editingId === null ? "Add a project" : "Edit project"}
         </h2>
 
         <div className="mt-5 grid gap-5 sm:grid-cols-2">
           <div>
-            <label htmlFor="pf-name" className="mb-1.5 block text-sm font-semibold text-[#231C18]">
+            <label htmlFor="pf-name" className="mb-1.5 block text-sm font-semibold text-[#222222]">
               Project name
             </label>
             <input
@@ -115,7 +115,7 @@ export function PortfolioManager({ items }: { items: Item[] }) {
           </div>
 
           <div>
-            <label htmlFor="pf-sector" className="mb-1.5 block text-sm font-semibold text-[#231C18]">
+            <label htmlFor="pf-sector" className="mb-1.5 block text-sm font-semibold text-[#222222]">
               Industry
             </label>
             <input
@@ -130,7 +130,7 @@ export function PortfolioManager({ items }: { items: Item[] }) {
           </div>
 
           <div className="sm:col-span-2">
-            <label htmlFor="pf-desc" className="mb-1.5 block text-sm font-semibold text-[#231C18]">
+            <label htmlFor="pf-desc" className="mb-1.5 block text-sm font-semibold text-[#222222]">
               Description
             </label>
             <textarea
@@ -146,7 +146,7 @@ export function PortfolioManager({ items }: { items: Item[] }) {
           </div>
 
           <div>
-            <label htmlFor="pf-url" className="mb-1.5 block text-sm font-semibold text-[#231C18]">
+            <label htmlFor="pf-url" className="mb-1.5 block text-sm font-semibold text-[#222222]">
               Domain
             </label>
             <input
@@ -161,7 +161,7 @@ export function PortfolioManager({ items }: { items: Item[] }) {
           </div>
 
           <div>
-            <label htmlFor="pf-variant" className="mb-1.5 block text-sm font-semibold text-[#231C18]">
+            <label htmlFor="pf-variant" className="mb-1.5 block text-sm font-semibold text-[#222222]">
               Preview layout
             </label>
             <select
@@ -187,7 +187,7 @@ export function PortfolioManager({ items }: { items: Item[] }) {
           <button
             type="submit"
             disabled={busy}
-            className="rounded-full bg-[#C84B24] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#AA3D1B] disabled:opacity-60"
+            className="rounded-full bg-[#1e88e5] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1976d2] disabled:opacity-60"
           >
             {busy ? "Working..." : editingId === null ? "Add project" : "Save project"}
           </button>
@@ -196,7 +196,7 @@ export function PortfolioManager({ items }: { items: Item[] }) {
               type="button"
               onClick={reset}
               disabled={busy}
-              className="rounded-full border border-[#DFD6C9] bg-white px-6 py-2.5 text-sm font-medium text-[#231C18] hover:bg-[#F5EFE6] disabled:opacity-60"
+              className="rounded-full border border-[#cbd5e1] bg-white px-6 py-2.5 text-sm font-medium text-[#222222] hover:bg-[#f8fafc] disabled:opacity-60"
             >
               Cancel
             </button>
@@ -217,26 +217,26 @@ export function PortfolioManager({ items }: { items: Item[] }) {
         </p>
       )}
 
-      <div className="rounded-2xl border border-[#E6DDD0] bg-white p-6 sm:p-7">
-        <h2 className="font-display text-base font-bold text-[#231C18]">
+      <div className="rounded-2xl border border-[#e3e8f0] bg-white p-6 sm:p-7">
+        <h2 className="font-display text-base font-bold text-[#222222]">
           Published projects ({items.length})
         </h2>
 
         {items.length === 0 ? (
-          <p className="mt-4 text-sm text-[#7A6F64]">
+          <p className="mt-4 text-sm text-[#6b7280]">
             No projects yet. Add your first one above.
           </p>
         ) : (
-          <ul className="mt-5 divide-y divide-[#EFE8DC]">
+          <ul className="mt-5 divide-y divide-[#f1f5f9]">
             {items.map((item) => (
               <li key={item.id} className="flex flex-wrap items-start gap-4 py-4">
                 <div className="min-w-0 flex-1">
-                  <p className="font-semibold text-[#231C18]">{item.name}</p>
-                  <p className="text-xs uppercase tracking-wide text-[#C84B24]">
+                  <p className="font-semibold text-[#222222]">{item.name}</p>
+                  <p className="text-xs uppercase tracking-wide text-[#1e88e5]">
                     {item.sector}
                   </p>
-                  <p className="mt-1 text-sm text-[#5E544C]">{item.description}</p>
-                  <p className="mt-1 font-mono text-xs text-[#7A6F64]">{item.url}</p>
+                  <p className="mt-1 text-sm text-[#555555]">{item.description}</p>
+                  <p className="mt-1 font-mono text-xs text-[#6b7280]">{item.url}</p>
                 </div>
 
                 <div className="flex gap-2">
@@ -244,7 +244,7 @@ export function PortfolioManager({ items }: { items: Item[] }) {
                     type="button"
                     onClick={() => startEdit(item)}
                     disabled={busy}
-                    className="rounded-full border border-[#DFD6C9] bg-white px-4 py-2 text-sm font-medium text-[#231C18] hover:bg-[#F5EFE6] disabled:opacity-60"
+                    className="rounded-full border border-[#cbd5e1] bg-white px-4 py-2 text-sm font-medium text-[#222222] hover:bg-[#f8fafc] disabled:opacity-60"
                   >
                     Edit
                   </button>

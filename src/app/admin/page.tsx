@@ -28,7 +28,7 @@ const DATE_FORMAT = new Intl.DateTimeFormat("en-GB", {
 export default async function AdminPage() {
   if (!(await isAdminAuthenticated())) {
     return (
-      <main className="grid min-h-screen place-items-center bg-[#FAF7F2] px-6">
+      <main className="grid min-h-screen place-items-center bg-[#f7f9fc] px-6">
         <div className="w-full">
           {!isAdminConfigured() && (
             <p
@@ -83,15 +83,15 @@ export default async function AdminPage() {
     counts.find((c) => c.status === status)?.total ?? 0;
 
   return (
-    <main className="min-h-screen bg-[#FAF7F2]">
-      <header className="border-b border-[#E6DDD0] bg-white">
+    <main className="min-h-screen bg-[#f7f9fc]">
+      <header className="border-b border-[#e3e8f0] bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           <div className="flex items-center gap-4">
             <div>
-              <p className="font-display text-base font-bold text-[#231C18]">
+              <p className="font-display text-base font-bold text-[#222222]">
                 Amazing Studios
               </p>
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#C84B24]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#1e88e5]">
                 Enquiries Dashboard
               </p>
             </div>
@@ -99,13 +99,13 @@ export default async function AdminPage() {
           <div className="flex items-center gap-3">
             <Link
               href="/admin/settings"
-              className="rounded-full bg-[#C84B24] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#AA3D1B]"
+              className="rounded-full bg-[#1e88e5] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#1976d2]"
             >
               Site settings
             </Link>
             <Link
               href="/"
-              className="text-sm font-medium text-[#5E544C] transition hover:text-[#231C18]"
+              className="text-sm font-medium text-[#555555] transition hover:text-[#222222]"
             >
               View site
             </Link>
@@ -128,21 +128,21 @@ export default async function AdminPage() {
           {(Object.keys(INQUIRY_STATUS_LABELS) as InquiryStatus[]).map((status) => (
             <div
               key={status}
-              className="rounded-2xl border border-[#E6DDD0] bg-white p-5"
+              className="rounded-2xl border border-[#e3e8f0] bg-white p-5"
             >
-              <dt className="font-mono text-xs uppercase tracking-[0.12em] text-[#7A6F64]">
+              <dt className="font-mono text-xs uppercase tracking-[0.12em] text-[#6b7280]">
                 {INQUIRY_STATUS_LABELS[status]}
               </dt>
-              <dd className="mt-2 font-display text-3xl font-bold text-[#231C18]">
+              <dd className="mt-2 font-display text-3xl font-bold text-[#222222]">
                 {countFor(status)}
               </dd>
             </div>
           ))}
         </dl>
 
-        <div className="mt-8 overflow-x-auto rounded-2xl border border-[#E6DDD0] bg-white">
+        <div className="mt-8 overflow-x-auto rounded-2xl border border-[#e3e8f0] bg-white">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-[#E6DDD0] bg-[#FAF7F2] font-mono text-[11px] uppercase tracking-[0.12em] text-[#7A6F64]">
+            <thead className="border-b border-[#e3e8f0] bg-[#f7f9fc] font-mono text-[11px] uppercase tracking-[0.12em] text-[#6b7280]">
               <tr>
                 <th scope="col" className="px-5 py-3.5 font-medium">Received</th>
                 <th scope="col" className="px-5 py-3.5 font-medium">Contact</th>
@@ -151,42 +151,42 @@ export default async function AdminPage() {
                 <th scope="col" className="px-5 py-3.5 font-medium">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#EFE8DC]">
+            <tbody className="divide-y divide-[#f1f5f9]">
               {rows.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="px-5 py-12 text-center text-[#7A6F64]">
+                  <td colSpan={5} className="px-5 py-12 text-center text-[#6b7280]">
                     No enquiries yet.
                   </td>
                 </tr>
               )}
               {rows.map((row) => (
                 <tr key={row.id} className="align-top">
-                  <td className="whitespace-nowrap px-5 py-4 font-mono text-xs text-[#6F645A]">
+                  <td className="whitespace-nowrap px-5 py-4 font-mono text-xs text-[#6b7280]">
                     {DATE_FORMAT.format(row.createdAt)}
                   </td>
                   <td className="px-5 py-4">
-                    <p className="font-semibold text-[#231C18]">{row.name}</p>
+                    <p className="font-semibold text-[#222222]">{row.name}</p>
                     <a
                       href={`mailto:${row.email}`}
-                      className="text-[#C84B24] underline underline-offset-2 hover:text-[#AA3D1B]"
+                      className="text-[#1e88e5] underline underline-offset-2 hover:text-[#1976d2]"
                     >
                       {row.email}
                     </a>
                     {row.phone && (
-                      <p className="mt-0.5 text-[#6F645A]">{row.phone}</p>
+                      <p className="mt-0.5 text-[#6b7280]">{row.phone}</p>
                     )}
                     {row.company && (
-                      <p className="mt-0.5 text-[#6F645A]">{row.company}</p>
+                      <p className="mt-0.5 text-[#6b7280]">{row.company}</p>
                     )}
                   </td>
-                  <td className="px-5 py-4 text-[#3F352E]">
+                  <td className="px-5 py-4 text-[#374151]">
                     <p className="font-medium">{row.projectType}</p>
                     {row.budget && (
-                      <p className="mt-0.5 text-xs text-[#6F645A]">{row.budget}</p>
+                      <p className="mt-0.5 text-xs text-[#6b7280]">{row.budget}</p>
                     )}
                   </td>
                   <td className="max-w-md px-5 py-4">
-                    <p className="whitespace-pre-wrap break-words text-[#3F352E]">
+                    <p className="whitespace-pre-wrap break-words text-[#374151]">
                       {row.message}
                     </p>
                   </td>

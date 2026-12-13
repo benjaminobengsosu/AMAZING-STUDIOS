@@ -21,7 +21,7 @@ export const runtime = "nodejs";
 export default async function AdminSettingsPage() {
   if (!(await isAdminAuthenticated())) {
     return (
-      <main className="grid min-h-screen place-items-center bg-[#FAF7F2] px-6">
+      <main className="grid min-h-screen place-items-center bg-[#f7f9fc] px-6">
         <LoginForm />
       </main>
     );
@@ -55,27 +55,27 @@ export default async function AdminSettingsPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#FAF7F2]">
-      <header className="border-b border-[#E6DDD0] bg-white">
+    <main className="min-h-screen bg-[#f7f9fc]">
+      <header className="border-b border-[#e3e8f0] bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-4">
           <div>
-            <p className="font-display text-base font-bold text-[#231C18]">
+            <p className="font-display text-base font-bold text-[#222222]">
               Amazing Studios admin
             </p>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#C84B24]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#1e88e5]">
               Site settings
             </p>
           </div>
           <div className="flex items-center gap-3">
             <Link
               href="/admin"
-              className="text-sm font-medium text-[#5E544C] transition hover:text-[#231C18]"
+              className="text-sm font-medium text-[#555555] transition hover:text-[#222222]"
             >
               Enquiries
             </Link>
             <Link
               href="/"
-              className="text-sm font-medium text-[#5E544C] transition hover:text-[#231C18]"
+              className="text-sm font-medium text-[#555555] transition hover:text-[#222222]"
             >
               View site
             </Link>
@@ -86,10 +86,10 @@ export default async function AdminSettingsPage() {
 
       <div className="mx-auto max-w-6xl px-6 py-10">
         <div className="mb-8 max-w-3xl">
-          <h1 className="font-display text-2xl font-extrabold uppercase tracking-tight text-[#231C18]">
+          <h1 className="font-display text-2xl font-extrabold uppercase tracking-tight text-[#222222]">
             Edit your website
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-[#5E544C]">
+          <p className="mt-2 text-sm leading-relaxed text-[#555555]">
             Change contact details, the homepage headline, footer text and
             payment numbers below. Changes appear on the homepage the moment you
             save them. Use <strong>double asterisks</strong> around a phrase to
@@ -100,10 +100,10 @@ export default async function AdminSettingsPage() {
         <SettingsForm initial={content} />
 
         <div className="mt-14">
-          <h2 className="font-display text-xl font-extrabold uppercase tracking-tight text-[#231C18]">
+          <h2 className="font-display text-xl font-extrabold uppercase tracking-tight text-[#222222]">
             Portfolio
           </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#5E544C]">
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#555555]">
             These appear in the Recent builds section of the homepage. Replace
             the examples with your real client projects.
           </p>

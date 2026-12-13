@@ -1,25 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Bricolage_Grotesque,
-  JetBrains_Mono,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
+import { JetBrains_Mono, Open_Sans, Poppins } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { siteConfig } from "@/lib/site";
 
 // Distinct variable names avoid a self-referential custom property cycle.
-const displayFont = Bricolage_Grotesque({
+const displayFont = Poppins({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-bricolage",
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-poppins",
   display: "swap",
 });
 
-const sansFont = Plus_Jakarta_Sans({
+const sansFont = Open_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jakarta",
+  weight: ["400", "600", "700"],
+  variable: "--font-opensans",
   display: "swap",
 });
 
@@ -90,7 +86,7 @@ const jsonLd = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FAF7F2",
+  themeColor: "#f7f9fc",
   colorScheme: "light",
 };
 
@@ -100,10 +96,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang="en"
       className={`${displayFont.variable} ${sansFont.variable} ${monoFont.variable}`}
     >
-      <body className="bg-[#FAF7F2] font-sans text-[#231C18] antialiased selection:bg-[#C84B24]/15 selection:text-[#231C18]">
+      <body className="bg-[#f7f9fc] font-sans text-[#222222] antialiased selection:bg-[#1e88e5]/15 selection:text-[#222222]">
         <a
           href="#top"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[#231C18] focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[#222222] focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
         >
           Skip to content
         </a>

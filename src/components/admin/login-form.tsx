@@ -39,21 +39,21 @@ export function LoginForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="mx-auto w-full max-w-sm rounded-3xl border border-[#E6DDD0] bg-white p-8 shadow-[0_20px_50px_-24px_rgba(35,28,24,0.12)]"
+      className="mx-auto w-full max-w-sm rounded-3xl border border-[#e3e8f0] bg-white p-8 shadow-[0_20px_50px_-24px_rgba(34,34,34,0.12)]"
     >
-      <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#C84B24]">
+      <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#1e88e5]">
         Amazing Studios
       </p>
-      <h1 className="mt-2 font-display text-2xl font-bold text-[#231C18]">
+      <h1 className="mt-2 font-display text-2xl font-bold text-[#222222]">
         Admin sign in
       </h1>
-      <p className="mt-2 text-sm text-[#5E544C]">
+      <p className="mt-2 text-sm text-[#555555]">
         Enter the admin password to manage client enquiries.
       </p>
 
       <label
         htmlFor="password"
-        className="mt-6 block text-sm font-semibold text-[#231C18]"
+        className="mt-6 block text-sm font-semibold text-[#222222]"
       >
         Password
       </label>
@@ -65,7 +65,7 @@ export function LoginForm() {
         required
         value={password}
         onChange={(event) => setPassword(event.target.value)}
-        className="mt-2 w-full rounded-xl border border-[#DFD6C9] bg-[#FAF7F2]/60 px-4 py-2.5 text-sm text-[#231C18] focus:border-[#C84B24] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C84B24]/15"
+        className="mt-2 w-full rounded-xl border border-[#cbd5e1] bg-[#f7f9fc]/60 px-4 py-2.5 text-sm text-[#222222] focus:border-[#1e88e5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1e88e5]/15"
       />
 
       {error && (
@@ -77,7 +77,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="mt-6 w-full cursor-pointer rounded-full bg-[#C84B24] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#AA3D1B] disabled:opacity-60"
+        className="mt-6 w-full cursor-pointer rounded-full bg-[#1e88e5] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#1976d2] disabled:opacity-60"
       >
         {submitting ? "Signing in..." : "Sign in"}
       </button>

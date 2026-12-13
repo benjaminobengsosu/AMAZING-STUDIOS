@@ -26,11 +26,11 @@ export function BrowserFrame({
 }) {
   return (
     <div
-      className={`overflow-hidden rounded-2xl border border-[#DFD6C9] bg-white shadow-[0_24px_50px_-28px_rgba(35,28,24,0.35)] ${className}`}
+      className={`overflow-hidden rounded-2xl border border-[#cbd5e1] bg-white shadow-[0_24px_50px_-28px_rgba(34,34,34,0.35)] ${className}`}
     >
-      <div className="flex items-center gap-3 border-b border-[#EFE8DC] bg-[#F7F4EF] px-3 py-2">
+      <div className="flex items-center gap-3 border-b border-[#f1f5f9] bg-[#f8fafc] px-3 py-2">
         <Dots />
-        <span className="flex-1 truncate rounded-md bg-white px-2.5 py-1 text-[10px] text-[#9A8E83]">
+        <span className="flex-1 truncate rounded-md bg-white px-2.5 py-1 text-[10px] text-[#94a3b8]">
           {url}
         </span>
       </div>
@@ -48,10 +48,10 @@ export function PhoneFrame({
 }) {
   return (
     <div
-      className={`w-32 overflow-hidden rounded-[18px] border-[5px] border-[#231C18] bg-white shadow-[0_20px_40px_-18px_rgba(35,28,24,0.45)] ${className}`}
+      className={`w-32 overflow-hidden rounded-[18px] border-[5px] border-[#222222] bg-white shadow-[0_20px_40px_-18px_rgba(34,34,34,0.45)] ${className}`}
     >
-      <div className="flex justify-center bg-[#231C18] py-1">
-        <span className="h-1 w-8 rounded-full bg-[#4A3F38]" />
+      <div className="flex justify-center bg-[#222222] py-1">
+        <span className="h-1 w-8 rounded-full bg-[#334155]" />
       </div>
       <div className="aspect-[9/16] overflow-hidden">{children}</div>
     </div>
@@ -65,26 +65,26 @@ const dishes = [
 ];
 
 const products = [
-  { name: "Ankara Top", price: "GH₵120", swatch: "#C84B24" },
+  { name: "Ankara Top", price: "GH₵120", swatch: "#1e88e5" },
   { name: "Kente Bag", price: "GH₵180", swatch: "#2F855A" },
-  { name: "Denim Set", price: "GH₵240", swatch: "#231C18" },
+  { name: "Denim Set", price: "GH₵240", swatch: "#222222" },
   { name: "Lace Dress", price: "GH₵320", swatch: "#D4A373" },
 ];
 
 export function MiniSite({ variant }: { variant: "restaurant" | "store" | "clinic" }) {
   if (variant === "restaurant") {
     return (
-      <div className="flex h-full flex-col bg-[#1C1613] text-[#FAF7F2]">
+      <div className="flex h-full flex-col bg-[#0f172a] text-[#f7f9fc]">
         <div className="flex items-center justify-between px-4 py-2.5">
           <span className="text-[10px] font-bold tracking-wide">JOY KITCHEN</span>
-          <span className="flex gap-2.5 text-[8px] text-[#B9AEA4]">
+          <span className="flex gap-2.5 text-[8px] text-[#94a3b8]">
             <span>Menu</span>
             <span>Book</span>
             <span>Contact</span>
           </span>
         </div>
         <div className="flex-1 px-4 pb-3">
-          <p className="text-[7px] uppercase tracking-[0.2em] text-[#E87650]">
+          <p className="text-[7px] uppercase tracking-[0.2em] text-[#64b5f6]">
             Osu, Accra
           </p>
           <p className="mt-1 text-[15px] font-bold leading-[1.1]">
@@ -93,19 +93,19 @@ export function MiniSite({ variant }: { variant: "restaurant" | "store" | "clini
             cooked fresh daily.
           </p>
           <div className="mt-2.5 flex gap-1.5">
-            <span className="rounded-full bg-[#C84B24] px-2.5 py-1 text-[8px] font-semibold">
+            <span className="rounded-full bg-[#1e88e5] px-2.5 py-1 text-[8px] font-semibold">
               View menu
             </span>
-            <span className="rounded-full border border-[#4A3F38] px-2.5 py-1 text-[8px]">
+            <span className="rounded-full border border-[#334155] px-2.5 py-1 text-[8px]">
               Book a table
             </span>
           </div>
           <div className="mt-3 grid grid-cols-3 gap-1.5">
             {dishes.map((dish) => (
-              <div key={dish.name} className="rounded-md bg-[#261E1A] p-1.5">
-                <div className="h-5 rounded bg-[#352B25]" />
+              <div key={dish.name} className="rounded-md bg-[#1e293b] p-1.5">
+                <div className="h-5 rounded bg-[#1e293b]" />
                 <p className="mt-1 text-[7px] font-semibold">{dish.name}</p>
-                <p className="text-[7px] text-[#E87650]">{dish.price}</p>
+                <p className="text-[7px] text-[#64b5f6]">{dish.price}</p>
               </div>
             ))}
           </div>
@@ -116,16 +116,16 @@ export function MiniSite({ variant }: { variant: "restaurant" | "store" | "clini
 
   if (variant === "store") {
     return (
-      <div className="flex h-full flex-col bg-white text-[#231C18]">
-        <div className="flex items-center justify-between border-b border-[#EFE8DC] px-4 py-2.5">
+      <div className="flex h-full flex-col bg-white text-[#222222]">
+        <div className="flex items-center justify-between border-b border-[#f1f5f9] px-4 py-2.5">
           <span className="text-[10px] font-bold tracking-wide">AMA FASHION</span>
-          <span className="rounded-full bg-[#FAF7F2] px-2 py-0.5 text-[7px] text-[#6F645A]">
+          <span className="rounded-full bg-[#f7f9fc] px-2 py-0.5 text-[7px] text-[#6b7280]">
             Search products
           </span>
-          <span className="text-[8px] font-semibold text-[#C84B24]">Cart (2)</span>
+          <span className="text-[8px] font-semibold text-[#1e88e5]">Cart (2)</span>
         </div>
         <div className="flex-1 px-4 py-3">
-          <p className="text-[7px] uppercase tracking-[0.2em] text-[#C84B24]">
+          <p className="text-[7px] uppercase tracking-[0.2em] text-[#1e88e5]">
             New season
           </p>
           <p className="mt-1 text-[13px] font-bold leading-tight">
@@ -141,7 +141,7 @@ export function MiniSite({ variant }: { variant: "restaurant" | "store" | "clini
                 <p className="mt-1 text-[6.5px] font-semibold leading-tight">
                   {product.name}
                 </p>
-                <p className="text-[6.5px] text-[#6F645A]">{product.price}</p>
+                <p className="text-[6.5px] text-[#6b7280]">{product.price}</p>
               </div>
             ))}
           </div>
@@ -151,10 +151,10 @@ export function MiniSite({ variant }: { variant: "restaurant" | "store" | "clini
   }
 
   return (
-    <div className="flex h-full flex-col bg-[#FAF7F2] text-[#231C18]">
-      <div className="flex items-center justify-between border-b border-[#E6DDD0] px-4 py-2.5">
+    <div className="flex h-full flex-col bg-[#f7f9fc] text-[#222222]">
+      <div className="flex items-center justify-between border-b border-[#e3e8f0] px-4 py-2.5">
         <span className="text-[10px] font-bold tracking-wide">CITY CLINIC</span>
-        <span className="flex gap-2 text-[8px] text-[#5E544C]">
+        <span className="flex gap-2 text-[8px] text-[#555555]">
           <span>Services</span>
           <span>Doctors</span>
           <span>About</span>
@@ -162,7 +162,7 @@ export function MiniSite({ variant }: { variant: "restaurant" | "store" | "clini
       </div>
       <div className="flex flex-1 gap-2 px-4 py-3">
         <div className="flex-1">
-          <p className="text-[7px] uppercase tracking-[0.2em] text-[#C84B24]">
+          <p className="text-[7px] uppercase tracking-[0.2em] text-[#1e88e5]">
             Kumasi
           </p>
           <p className="mt-1 text-[13px] font-bold leading-tight">
@@ -175,7 +175,7 @@ export function MiniSite({ variant }: { variant: "restaurant" | "store" | "clini
               (service) => (
                 <div
                   key={service}
-                  className="flex items-center gap-1.5 rounded bg-white px-1.5 py-1 text-[7px] text-[#5E544C] ring-1 ring-[#E6DDD0]"
+                  className="flex items-center gap-1.5 rounded bg-white px-1.5 py-1 text-[7px] text-[#555555] ring-1 ring-[#e3e8f0]"
                 >
                   <span className="h-1 w-1 rounded-full bg-[#2F855A]" />
                   {service}
@@ -184,11 +184,11 @@ export function MiniSite({ variant }: { variant: "restaurant" | "store" | "clini
             )}
           </div>
         </div>
-        <div className="w-[42%] rounded-lg bg-white p-2 ring-1 ring-[#E6DDD0]">
+        <div className="w-[42%] rounded-lg bg-white p-2 ring-1 ring-[#e3e8f0]">
           <p className="text-[7px] font-semibold">Request an appointment</p>
-          <div className="mt-1.5 h-4 rounded bg-[#FAF7F2] ring-1 ring-[#EFE8DC]" />
-          <div className="mt-1 h-4 rounded bg-[#FAF7F2] ring-1 ring-[#EFE8DC]" />
-          <div className="mt-1.5 rounded-full bg-[#C84B24] py-1 text-center text-[7px] font-semibold text-white">
+          <div className="mt-1.5 h-4 rounded bg-[#f7f9fc] ring-1 ring-[#f1f5f9]" />
+          <div className="mt-1 h-4 rounded bg-[#f7f9fc] ring-1 ring-[#f1f5f9]" />
+          <div className="mt-1.5 rounded-full bg-[#1e88e5] py-1 text-center text-[7px] font-semibold text-white">
             Book now
           </div>
         </div>

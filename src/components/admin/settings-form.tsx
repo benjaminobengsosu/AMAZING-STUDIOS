@@ -49,8 +49,8 @@ export function SettingsForm({ initial }: { initial: SiteContent }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-10">
       {settingGroups.map((group) => (
-        <fieldset key={group.heading} className="rounded-2xl border border-[#E6DDD0] bg-white p-6 sm:p-7">
-          <legend className="px-1 font-display text-base font-bold text-[#231C18]">
+        <fieldset key={group.heading} className="rounded-2xl border border-[#e3e8f0] bg-white p-6 sm:p-7">
+          <legend className="px-1 font-display text-base font-bold text-[#222222]">
             {group.heading}
           </legend>
 
@@ -61,7 +61,7 @@ export function SettingsForm({ initial }: { initial: SiteContent }) {
                 <div key={field.key} className={long ? "sm:col-span-2" : ""}>
                   <label
                     htmlFor={`setting-${field.key}`}
-                    className="mb-1.5 block text-sm font-semibold text-[#231C18]"
+                    className="mb-1.5 block text-sm font-semibold text-[#222222]"
                   >
                     {field.label}
                   </label>
@@ -71,7 +71,7 @@ export function SettingsForm({ initial }: { initial: SiteContent }) {
                       rows={3}
                       value={values[field.key]}
                       onChange={(event) => update(field.key, event.target.value)}
-                      className="w-full rounded-xl border border-[#DFD6C9] bg-[#FAF7F2] px-4 py-2.5 text-sm text-[#231C18] focus:border-[#C84B24] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C84B24]/15"
+                      className="w-full rounded-xl border border-[#cbd5e1] bg-[#f7f9fc] px-4 py-2.5 text-sm text-[#222222] focus:border-[#1e88e5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1e88e5]/15"
                     />
                   ) : (
                     <input
@@ -79,10 +79,10 @@ export function SettingsForm({ initial }: { initial: SiteContent }) {
                       type="text"
                       value={values[field.key]}
                       onChange={(event) => update(field.key, event.target.value)}
-                      className="w-full rounded-xl border border-[#DFD6C9] bg-[#FAF7F2] px-4 py-2.5 text-sm text-[#231C18] focus:border-[#C84B24] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C84B24]/15"
+                      className="w-full rounded-xl border border-[#cbd5e1] bg-[#f7f9fc] px-4 py-2.5 text-sm text-[#222222] focus:border-[#1e88e5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1e88e5]/15"
                     />
                   )}
-                  <p className="mt-1.5 text-xs text-[#7A6F64]">{field.hint}</p>
+                  <p className="mt-1.5 text-xs text-[#6b7280]">{field.hint}</p>
                 </div>
               );
             })}
@@ -105,7 +105,7 @@ export function SettingsForm({ initial }: { initial: SiteContent }) {
         <button
           type="submit"
           disabled={saving}
-          className="rounded-full bg-[#C84B24] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#AA3D1B] disabled:opacity-60"
+          className="rounded-full bg-[#1e88e5] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#1976d2] disabled:opacity-60"
         >
           {saving ? "Saving..." : "Save changes"}
         </button>

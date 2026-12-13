@@ -12,7 +12,7 @@ export function RichText({ text }: { text: string }): ReactNode {
     <>
       {parts.map((part, index) =>
         part.startsWith("**") && part.endsWith("**") ? (
-          <strong key={index} className="font-semibold text-[#231C18]">
+          <strong key={index} className="font-semibold text-[#222222]">
             {part.slice(2, -2)}
           </strong>
         ) : (

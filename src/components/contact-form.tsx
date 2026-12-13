@@ -10,9 +10,9 @@ type Status =
   | { state: "error"; message: string };
 
 const fieldClass =
-  "w-full rounded-xl border border-[#DFD6C9] bg-[#FAF7F2]/60 px-4 py-3 text-[15px] text-[#231C18] placeholder:text-[#9A8E83] transition focus:border-[#C84B24] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C84B24]/15";
+  "w-full rounded-xl border border-[#cbd5e1] bg-[#f7f9fc]/60 px-4 py-3 text-[15px] text-[#222222] placeholder:text-[#94a3b8] transition focus:border-[#1e88e5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1e88e5]/15";
 
-const labelClass = "mb-2 block text-sm font-semibold text-[#231C18]";
+const labelClass = "mb-2 block text-sm font-semibold text-[#222222]";
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>({ state: "idle" });
@@ -58,12 +58,12 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-3xl border border-[#E6DDD0] bg-white p-7 shadow-[0_14px_40px_-16px_rgba(35,28,24,0.08)] sm:p-10"
+      className="rounded-3xl border border-[#e3e8f0] bg-white p-7 shadow-[0_14px_40px_-16px_rgba(34,34,34,0.08)] sm:p-10"
     >
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className={labelClass}>
-            Full name <span className="text-[#C84B24]">*</span>
+            Full name <span className="text-[#1e88e5]">*</span>
           </label>
           <input
             id="name"
@@ -79,7 +79,7 @@ export function ContactForm() {
 
         <div>
           <label htmlFor="email" className={labelClass}>
-            Work email <span className="text-[#C84B24]">*</span>
+            Work email <span className="text-[#1e88e5]">*</span>
           </label>
           <input
             id="email"
@@ -126,7 +126,7 @@ export function ContactForm() {
 
         <div>
           <label htmlFor="projectType" className={labelClass}>
-            Project type <span className="text-[#C84B24]">*</span>
+            Project type <span className="text-[#1e88e5]">*</span>
           </label>
           <select
             id="projectType"
@@ -162,7 +162,7 @@ export function ContactForm() {
 
         <div className="sm:col-span-2">
           <label htmlFor="message" className={labelClass}>
-            Tell us about your project <span className="text-[#C84B24]">*</span>
+            Tell us about your project <span className="text-[#1e88e5]">*</span>
           </label>
           <textarea
             id="message"
@@ -202,14 +202,14 @@ export function ContactForm() {
       )}
 
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-[#7A6F64]">
-          Fields marked <span className="text-[#C84B24]">*</span> are required.
+        <p className="text-xs text-[#6b7280]">
+          Fields marked <span className="text-[#1e88e5]">*</span> are required.
           Your details stay strictly confidential.
         </p>
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[#C84B24] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#AA3D1B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C84B24] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[#1e88e5] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#1976d2] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e88e5] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isSubmitting ? "Sending..." : "Send enquiry"}
         </button>
