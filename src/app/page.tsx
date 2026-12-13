@@ -283,6 +283,17 @@ export default async function HomePage() {
                   <p className="mt-3 leading-relaxed text-[#555555]">
                     {service.description}
                   </p>
+                  {service.href && (
+                    <a
+                      href={service.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1e88e5] underline decoration-[#bfdbfe] underline-offset-4 transition hover:text-[#1976d2] hover:decoration-[#1976d2]"
+                    >
+                      <span>Open subscriptions</span>
+                      <ArrowRightIcon className="h-3.5 w-3.5" />
+                    </a>
+                  )}
                 </article>
               ))}
             </div>

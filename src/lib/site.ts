@@ -43,7 +43,13 @@ export const stats = [
   },
 ];
 
-export const services = [
+export type Service = {
+  title: string;
+  description: string;
+  href?: string;
+};
+
+export const services: Service[] = [
   {
     title: "Business websites",
     description:
@@ -73,6 +79,7 @@ export const services = [
     title: "AI and software subscriptions",
     description:
       "Affordable access to AI tools and premium software subscriptions for your business, school work or daily tasks.",
+    href: "https://amazing-studios.samdigi.app",
   },
 ];
 
