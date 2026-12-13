@@ -24,3 +24,6 @@ npm-debug.log*
 # generated server-side secrets (never commit these)
 .pepper
 .data-key
+
+# vercel cli linkage (project/org ids, no secrets)
+.vercel
