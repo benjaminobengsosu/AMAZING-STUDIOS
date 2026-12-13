@@ -26,7 +26,7 @@ import { getPortfolio, getSiteContent, safeVariant } from "@/lib/settings";
 export const dynamic = "force-dynamic";
 
 const container = "mx-auto w-full max-w-6xl px-6 lg:px-8";
-const sectionClass = "border-t border-[var(--border)] py-20 sm:py-28";
+const sectionClass = "border-t border-[var(--border)] py-16 sm:py-24 lg:py-28";
 const eyebrow =
   "font-mono text-xs font-medium uppercase tracking-[0.18em] text-[var(--brand)]";
 const heading =
@@ -117,7 +117,7 @@ export default async function HomePage() {
             <p className={eyebrow}>
               Web design studio in Ghana &middot; Custom builds &middot; No templates
             </p>
-            <h1 className="mt-5 font-display text-4xl font-extrabold uppercase leading-[1.02] tracking-[-0.02em] text-[var(--text)] sm:text-5xl lg:text-[3.5rem]">
+            <h1 className="mt-5 font-display text-[2.15rem] font-extrabold uppercase leading-[1.05] tracking-[-0.02em] text-[var(--text)] sm:text-5xl lg:text-[3.5rem]">
               {content.heroLine1}
               <span className="block text-[var(--brand)]">{content.heroLine2}</span>
             </h1>
@@ -165,7 +165,7 @@ export default async function HomePage() {
                 />
               </div>
 
-              <div className="relative -mt-16 mx-3 rounded-3xl border border-[var(--border)] bg-white p-6 shadow-[0_24px_60px_-24px_rgba(34,34,34,0.18)] sm:p-7">
+              <div className="relative -mt-10 mx-2 rounded-3xl border border-[var(--border)] bg-white p-5 shadow-[0_24px_60px_-24px_rgba(34,34,34,0.18)] sm:-mt-16 sm:mx-3 sm:p-7">
                 <div className="flex items-center justify-between border-b border-[#f1f5f9] pb-4">
                   <div className="flex items-center gap-3">
                     <StudioMark className="h-9 w-9" />
@@ -495,7 +495,7 @@ export default async function HomePage() {
                   <h3 className="font-display text-xl font-bold text-[var(--text)]">
                     {plan.name}
                   </h3>
-                  <p className="mt-4 font-display text-[1.75rem] font-extrabold leading-tight tracking-tight text-[var(--brand)]">
+                  <p className="mt-4 font-display text-2xl font-extrabold leading-tight tracking-tight text-balance break-words text-[var(--brand)] sm:text-[1.75rem]">
                     {plan.price}
                   </p>
                   <p className="mt-1 text-xs font-medium uppercase tracking-[0.12em] text-[#6b7280]">
@@ -823,7 +823,7 @@ export default async function HomePage() {
 
         <div className="border-t border-[#1e293b]">
           <div
-            className={`${container} flex flex-col gap-3 py-5 text-xs sm:flex-row sm:items-center sm:justify-between`}
+            className={`${container} flex flex-col gap-3 pb-20 pt-5 text-xs sm:flex-row sm:items-center sm:justify-between`}
           >
             <p>
               Copyright {year} {siteConfig.name} &mdash; All rights reserved.

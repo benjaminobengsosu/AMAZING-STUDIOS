@@ -47,7 +47,7 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#cbd5e1] bg-white text-[var(--text)] transition hover:bg-[#f8fafc] md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#cbd5e1] bg-white text-[var(--text)] transition hover:bg-[#f8fafc] md:hidden"
           >
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="h-4 w-4">
               {open ? (
