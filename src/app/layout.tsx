@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Sora } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/react";
 import { siteConfig } from "@/lib/site";
 
 // Distinct variable names avoid a self-referential custom property cycle.
@@ -116,6 +117,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         />
         {children}
+        <Analytics />
       </body>
     </html>
   );

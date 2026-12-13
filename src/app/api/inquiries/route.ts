@@ -1,6 +1,7 @@
 import { db } from "@/db";
 import { inquiries } from "@/db/schema";
 import { encryptField } from "@/lib/crypto";
+import { notifyNewInquiry } from "@/lib/email";
 import { inquirySchema } from "@/lib/inquiry-schema";
 import { checkRateLimit } from "@/lib/rate-limit";
 
@@ -147,6 +148,18 @@ export async function POST(request: Request) {
       projectType: data.projectType,
       budget: data.budget ?? null,
       message: encryptField(data.message),
+    });
+
+    // The alert is best-effort: the enquiry is already stored, so a delivery
+    // problem must not turn a successful save into an error response.
+    await notifyNewInquiry({
+      name: data.name,
+      email: data.email.toLowerCase(),
+      phone: data.phone ?? null,
+      company: data.company ?? null,
+      projectType: data.projectType,
+      budget: data.budget ?? null,
+      message: data.message,
     });
 
     return jsonResponse({ ok: true }, 201);
