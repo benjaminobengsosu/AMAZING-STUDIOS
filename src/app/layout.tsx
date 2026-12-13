@@ -85,6 +85,20 @@ const jsonLd = {
   openingHours: "Mo-Fr 09:00-18:00",
 };
 
+
+/**
+ * JSON.stringify does not escape `<`, `>` or `&`, so a value containing
+ * `</script>` would terminate the tag and allow markup injection. Escaping
+ * them as unicode sequences keeps the output valid JSON while making the
+ * payload inert inside a script element.
+ */
+function serializeJsonLd(value: unknown): string {
+  return JSON.stringify(value)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/&/g, "\\u0026");
+}
+
 export const viewport: Viewport = {
   themeColor: "#f7f9fc",
   colorScheme: "light",
@@ -105,7 +119,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         />
         {children}
       </body>

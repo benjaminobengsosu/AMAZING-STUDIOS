@@ -23,9 +23,10 @@ const securityHeaders = [
       "object-src 'none'",
       "base-uri 'self'",
       "form-action 'self'",
-      // Hosted previews embed the app in an iframe, so framing is limited to
-      // secure origins instead of being blocked outright.
-      "frame-ancestors 'self' https:",
+      // Production blocks all third-party framing (clickjacking). Only the
+      // local sandbox preview needs to be embeddable, so allow https origins
+      // there and nowhere else.
+      isDev ? "frame-ancestors 'self' https:" : "frame-ancestors 'self'",
     ].join("; "),
   },
   ...(isDev
