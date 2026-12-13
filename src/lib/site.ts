@@ -217,12 +217,12 @@ export const whyUs = [
   {
     title: "One convenient place",
     description:
-      "Websites, graphic design, video editing, software and AI tools from one team, instead of chasing five different people.",
+      "Websites, graphic design, video editing, software and AI tools come from one team.",
   },
   {
     title: "Built for real problems",
     description:
-      "We build applications that solve real-life problems, from record keeping to customer management, not just brochures.",
+      "We build applications that solve real-life problems, from record keeping to customer management.",
   },
   {
     title: "Clear pricing in cedis",
@@ -254,7 +254,7 @@ export const solutions: Solution[] = [
   {
     kicker: "Web design and development",
     title: "Professional websites in Ghana",
-    body: "Stay ahead of your competitors with a **professional website in Ghana** tailored to your brand and goals. We build **mobile-friendly, fast and search-ready** sites for **startups, SMEs, NGOs and professionals** that turn visitors into paying customers.",
+    body: "We build professional websites in Ghana, tailored to your brand and goals. The sites are mobile-friendly, fast and search-ready, and they turn visitors into paying customers.",
     cta: "Get a free quote",
     href: "#contact",
     url: "joykitchen.com.gh",
@@ -263,7 +263,7 @@ export const solutions: Solution[] = [
   {
     kicker: "E-commerce and software",
     title: "Online stores and custom apps",
-    body: "Ready to launch or grow your **online store in Ghana**? We build **product catalogues, secure checkout and order records**, plus **custom web applications** for booking, record keeping and customer management.",
+    body: "We build online stores for Ghana, with product catalogues, secure checkout and order records. Custom web applications cover booking, record keeping and customer management.",
     cta: "See pricing",
     href: "#pricing",
     url: "amafashion.com.gh",
@@ -313,7 +313,7 @@ export const builds: Build[] = [
 // Footer structure.
 // ---------------------------------------------------------------------------
 export const footerAbout =
-  "Amazing Studios is a **web design and software studio in Ghana**. We build websites, web applications, graphic design and video editing for businesses that want to be taken seriously online.";
+  "Amazing Studios is a web design and software studio in Ghana. We build websites, web applications, graphic design and video editing for businesses that want to be taken seriously online.";
 
 export const footerAddress = "Ghana";
 export const footerResponse = "Replies within one business day";

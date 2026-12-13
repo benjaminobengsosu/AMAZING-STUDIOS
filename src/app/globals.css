@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
-/* next/font exposes --font-sora / --font-manrope / --font-jetbrains on
+/* next/font exposes --font-sora / --font-sora-body / --font-jetbrains on
    <html>; these aliases map them to Tailwind's font utilities. */
 @theme inline {
   --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {

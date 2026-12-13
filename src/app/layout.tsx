@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Manrope, Sora } from "next/font/google";
+import { Sora } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { siteConfig } from "@/lib/site";
@@ -12,19 +12,13 @@ const displayFont = Sora({
   display: "swap",
 });
 
-const sansFont = Manrope({
+const sansFont = Sora({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-manrope",
+  variable: "--font-sora-body",
   display: "swap",
 });
 
-const monoFont = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
 
 const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://amazingstudios.dev"
@@ -108,7 +102,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${displayFont.variable} ${sansFont.variable} ${monoFont.variable}`}
+      className={`${displayFont.variable} ${sansFont.variable}`}
     >
       <body className="bg-[#f7f9fc] font-sans text-[#222222] antialiased selection:bg-[#1e88e5]/15 selection:text-[#222222]">
         <a

@@ -278,7 +278,7 @@ export default async function HomePage() {
                 Everything <span className={headingLight}>you need online</span>
               </h2>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#555555]">
-                <RichText text="From a sharp **company website** to a **custom web application**, we choose the architecture that solves your business problem." />
+                <RichText text="From a sharp company website to a custom web application, we choose the architecture that solves your business problem." />
               </p>
             </div>
 
@@ -327,7 +327,7 @@ export default async function HomePage() {
                   Work <span className={headingLight}>you can see</span>
                 </h2>
                 <p className="mt-5 text-lg leading-relaxed text-[#555555]">
-                  <RichText text="Real layouts built for **Ghanaian businesses** — each one designed around how that industry actually wins customers." />
+                  <RichText text="Real layouts built for Ghanaian businesses — each one designed around how that industry actually wins customers." />
                 </p>
               </div>
               <a href="#contact" className={secondaryButton}>
@@ -393,7 +393,7 @@ export default async function HomePage() {
                   Responsive on every device
                 </h3>
                 <p className="mt-4 leading-relaxed text-[#555555]">
-                  <RichText text="Most of your customers are on a phone. Every site we ship is tested on **real mobile devices, tablets and desktops** so nothing breaks, nothing overlaps and nothing loads slowly." />
+                  <RichText text="Most of your customers are on a phone. Every site we ship is tested on real mobile devices, tablets and desktops so nothing breaks, nothing overlaps and nothing loads slowly." />
                 </p>
                 <ul className="mt-6 space-y-3">
                   {[
@@ -460,7 +460,7 @@ export default async function HomePage() {
                 Plans <span className={headingLight}>&amp; pricing</span>
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-[#555555]">
-                <RichText text="Here at **Amazing Studios** we believe in fairness in every deal. Below is a summary of our website packages — please do not hesitate to ask about a deal for your project type." />
+                <RichText text="Here at Amazing Studios we price our work plainly. Below is a summary of our website packages; ask us about a deal for your project type." />
               </p>
             </div>
 
@@ -543,10 +543,10 @@ export default async function HomePage() {
             <div className="max-w-2xl">
               <p className={eyebrow}>Inside the studio</p>
               <h2 className={heading}>
-                Real people, <span className={headingLight}>real builds.</span>
+                How the work <span className={headingLight}>actually happens.</span>
               </h2>
               <p className="mt-5 leading-relaxed text-[#555555]">
-                <RichText text="No templates and no shortcuts. Every project is **designed, coded and tested by hand** before it goes anywhere near your customers." />
+                <RichText text="Every project is designed, coded and tested by hand before it reaches your customers." />
               </p>
             </div>
 
@@ -592,12 +592,12 @@ export default async function HomePage() {
                 Why {siteConfig.name}
               </p>
               <h2 className="mt-4 font-display text-3xl font-extrabold uppercase leading-[1.05] tracking-[-0.01em] sm:text-4xl lg:text-[2.75rem]">
-                A studio that treats your website as a{" "}
-                <span className="font-normal text-[#94a3b8]">revenue asset.</span>
+                A studio that builds for{" "}
+                <span className="font-normal text-[#94a3b8]">how your business works.</span>
               </h2>
               <p className="mt-5 text-base leading-relaxed text-[#94a3b8]">
-                No bloated page builders, no hidden retainers, and no surprises
-                after launch.
+                You get the source code, the accounts and a price agreed
+                before any work starts.
               </p>
               <a
                 href="#contact"
@@ -701,7 +701,7 @@ export default async function HomePage() {
                 Tell us <span className={headingLight}>what you are building</span>
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-[#555555]">
-                <RichText text="Share a brief summary and we will **reply within one business day** with next steps and a time for a free discovery call." />
+                <RichText text="Share a brief summary and we will reply within one business day with next steps and a time for a free discovery call." />
               </p>
 
               <dl className="mt-10 space-y-6 border-t border-[#e3e8f0] pt-8">

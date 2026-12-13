@@ -17,9 +17,9 @@ export const settingDefaults = {
   heroLine1: "Websites that win clients.",
   heroLine2: "Built from scratch.",
   heroBody:
-    "Amazing Studios builds **affordable websites, e-commerce stores and web applications** for **SMEs, startups, schools and NGOs** across Ghana. Every project is priced in cedis and handed over in full.",
+    "Amazing Studios builds websites, online shops and web applications for SMEs, schools and NGOs across Ghana. Every project is priced in cedis and handed over in full.",
   footerAbout:
-    "Amazing Studios is a **web design and software studio in Ghana**. We build websites, web applications, graphic design and video editing for businesses that want to be taken seriously online.",
+    "Amazing Studios is a web design and software studio in Ghana. We build websites, web applications, graphic design and video editing for businesses that want to be taken seriously online.",
   paymentHeading: "Payment Methods",
   paymentTitle: "Pay easily with Mobile Money",
   paymentIntro:
@@ -58,12 +58,12 @@ export const settingGroups: {
     fields: [
       { key: "heroLine1", label: "Headline line 1", hint: "First line of the main headline." },
       { key: "heroLine2", label: "Headline line 2", hint: "Second line, shown in accent colour." },
-      { key: "heroBody", label: "Intro paragraph", hint: "Wrap key phrases in **double asterisks** to bold them." },
+      { key: "heroBody", label: "Intro paragraph", hint: "Wrap key phrases in double asterisks to bold them." },
     ],
   },
   {
     heading: "Footer",
-    fields: [{ key: "footerAbout", label: "About paragraph", hint: "Supports **bold** key phrases." }],
+    fields: [{ key: "footerAbout", label: "About paragraph", hint: "Supports bold key phrases." }],
   },
   {
     heading: "Payment methods",
