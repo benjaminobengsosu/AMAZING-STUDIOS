@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   BrowserFrame,
   MiniSite,
@@ -140,49 +141,62 @@ export default async function HomePage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="rounded-3xl border border-[#e3e8f0] bg-white p-6 shadow-[0_24px_60px_-24px_rgba(34,34,34,0.14)] sm:p-7">
-              <div className="flex items-center justify-between border-b border-[#f1f5f9] pb-4">
-                <div className="flex items-center gap-3">
-                  <StudioMark className="h-9 w-9" />
-                  <div>
-                    <p className="font-display text-sm font-bold text-[#222222]">
-                      {siteConfig.name}
-                    </p>
-                    <p className="flex items-center gap-1.5 text-xs text-[#2F855A]">
-                      <span
-                        aria-hidden="true"
-                        className="inline-block h-1.5 w-1.5 rounded-full bg-[#2F855A]"
-                      />
-                      <span>Replying to enquiries within 1 day</span>
-                    </p>
-                  </div>
-                </div>
-                <span className="rounded-full bg-[#f7f9fc] px-3 py-1 font-mono text-[11px] font-medium text-[#6b7280]">
-                  STUDIO DESK
-                </span>
+            <div className="relative">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-[#e3e8f0]">
+                <Image
+                  src="/images/hero-team.jpg"
+                  alt="Amazing Studios team reviewing a client website together"
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 560px, 100vw"
+                  className="object-cover"
+                />
               </div>
 
-              <div className="mt-5 space-y-3.5">
-                <div className="ml-auto max-w-[90%] rounded-2xl rounded-tr-sm bg-[#1e88e5] px-4 py-3.5 text-sm leading-relaxed text-white">
-                  Our old website looks dated and barely brings in leads. Can you
-                  redesign and build something credible?
+              <div className="relative -mt-16 mx-3 rounded-3xl border border-[#e3e8f0] bg-white p-6 shadow-[0_24px_60px_-24px_rgba(34,34,34,0.18)] sm:p-7">
+                <div className="flex items-center justify-between border-b border-[#f1f5f9] pb-4">
+                  <div className="flex items-center gap-3">
+                    <StudioMark className="h-9 w-9" />
+                    <div>
+                      <p className="font-display text-sm font-bold text-[#222222]">
+                        {siteConfig.name}
+                      </p>
+                      <p className="flex items-center gap-1.5 text-xs text-[#2F855A]">
+                        <span
+                          aria-hidden="true"
+                          className="inline-block h-1.5 w-1.5 rounded-full bg-[#2F855A]"
+                        />
+                        <span>Replying to enquiries within 1 day</span>
+                      </p>
+                    </div>
+                  </div>
+                  <span className="rounded-full bg-[#f7f9fc] px-3 py-1 font-mono text-[11px] font-medium text-[#6b7280]">
+                    STUDIO DESK
+                  </span>
                 </div>
-                <div className="max-w-[94%] rounded-2xl rounded-tl-sm border border-[#e3e8f0] bg-[#f7f9fc] px-4 py-3.5 text-sm leading-relaxed text-[#222222]">
-                  <p>Yes. Here is how we ship a complete rebuild in four weeks:</p>
-                  <ul className="mt-2.5 space-y-1.5 text-xs text-[#555555]">
-                    <li className="flex items-center gap-2">
-                      <CheckIcon className="h-3.5 w-3.5 shrink-0 text-[#1e88e5]" />
-                      <span>Week 1: Clear structure and a fixed written quote</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckIcon className="h-3.5 w-3.5 shrink-0 text-[#1e88e5]" />
-                      <span>Week 2: Custom layout, typography and real copy</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckIcon className="h-3.5 w-3.5 shrink-0 text-[#1e88e5]" />
-                      <span>Weeks 3-4: Fast code, hardened database and launch</span>
-                    </li>
-                  </ul>
+
+                <div className="mt-5 space-y-3.5">
+                  <div className="ml-auto max-w-[90%] rounded-2xl rounded-tr-sm bg-[#1e88e5] px-4 py-3.5 text-sm leading-relaxed text-white">
+                    Our old website looks dated and barely brings in leads. Can
+                    you redesign and build something credible?
+                  </div>
+                  <div className="max-w-[94%] rounded-2xl rounded-tl-sm border border-[#e3e8f0] bg-[#f7f9fc] px-4 py-3.5 text-sm leading-relaxed text-[#222222]">
+                    <p>Yes. Here is how we ship a complete rebuild in four weeks:</p>
+                    <ul className="mt-2.5 space-y-1.5 text-xs text-[#555555]">
+                      <li className="flex items-center gap-2">
+                        <CheckIcon className="h-3.5 w-3.5 shrink-0 text-[#1e88e5]" />
+                        <span>Week 1: Clear structure and a fixed written quote</span>
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <CheckIcon className="h-3.5 w-3.5 shrink-0 text-[#1e88e5]" />
+                        <span>Week 2: Custom layout, typography and real copy</span>
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <CheckIcon className="h-3.5 w-3.5 shrink-0 text-[#1e88e5]" />
+                        <span>Weeks 3-4: Fast code, hardened database and launch</span>
+                      </li>
+                    </ul>
+                  </div>
                 </div>
               </div>
             </div>
@@ -519,6 +533,53 @@ export default async function HomePage() {
                   </li>
                 ))}
               </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* Inside the studio */}
+        <section className={sectionClass}>
+          <div className={container}>
+            <div className="max-w-2xl">
+              <p className={eyebrow}>Inside the studio</p>
+              <h2 className={heading}>
+                Real people, <span className={headingLight}>real builds.</span>
+              </h2>
+              <p className="mt-5 leading-relaxed text-[#555555]">
+                <RichText text="No templates and no shortcuts. Every project is **designed, coded and tested by hand** before it goes anywhere near your customers." />
+              </p>
+            </div>
+
+            <div className="mt-12 grid gap-6 sm:grid-cols-2">
+              <figure>
+                <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-[#e3e8f0]">
+                  <Image
+                    src="/images/workspace.jpg"
+                    alt="Design and development workstation with two monitors"
+                    fill
+                    sizes="(min-width: 640px) 50vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="mt-3 text-sm text-[#555555]">
+                  Design and build happen side by side, so nothing is lost in a handover.
+                </figcaption>
+              </figure>
+
+              <figure>
+                <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-[#e3e8f0]">
+                  <Image
+                    src="/images/code.jpg"
+                    alt="Clean application source code on screen"
+                    fill
+                    sizes="(min-width: 640px) 50vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="mt-3 text-sm text-[#555555]">
+                  Hand-written code, reviewed and tested before every launch.
+                </figcaption>
+              </figure>
             </div>
           </div>
         </section>

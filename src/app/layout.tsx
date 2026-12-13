@@ -1,21 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Open_Sans, Poppins } from "next/font/google";
+import { JetBrains_Mono, Manrope, Sora } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { siteConfig } from "@/lib/site";
 
 // Distinct variable names avoid a self-referential custom property cycle.
-const displayFont = Poppins({
+const displayFont = Sora({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-poppins",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-sora",
   display: "swap",
 });
 
-const sansFont = Open_Sans({
+const sansFont = Manrope({
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  variable: "--font-opensans",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-manrope",
   display: "swap",
 });
 
