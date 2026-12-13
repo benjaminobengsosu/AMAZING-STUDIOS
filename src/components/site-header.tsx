@@ -8,14 +8,14 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#e3e8f0] bg-[#f7f9fc]/92 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/92 backdrop-blur-md">
       <nav
         aria-label="Main"
         className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-3.5 lg:px-8"
       >
         <a href="#top" className="flex items-center gap-2.5">
           <StudioMark className="h-8 w-8" />
-          <span className="font-display text-lg font-bold tracking-tight text-[#222222]">
+          <span className="font-display text-lg font-bold tracking-tight text-[var(--text)]">
             {siteConfig.name}
           </span>
         </a>
@@ -25,7 +25,7 @@ export function SiteHeader() {
             <li key={item.href}>
               <a
                 href={item.href}
-                className="text-sm font-medium text-[#555555] transition hover:text-[#222222]"
+                className="text-sm font-medium text-[var(--muted)] transition hover:text-[var(--text)]"
               >
                 {item.label}
               </a>
@@ -36,7 +36,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <a
             href="#contact"
-            className="hidden rounded-full bg-[#1e88e5] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1976d2] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e88e5] focus-visible:ring-offset-2 sm:inline-flex"
+            className="hidden rounded-full bg-[var(--brand)] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--brand-dark)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 sm:inline-flex"
           >
             Start a project
           </a>
@@ -47,7 +47,7 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#cbd5e1] bg-white text-[#222222] transition hover:bg-[#f8fafc] md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#cbd5e1] bg-white text-[var(--text)] transition hover:bg-[#f8fafc] md:hidden"
           >
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="h-4 w-4">
               {open ? (
@@ -71,14 +71,14 @@ export function SiteHeader() {
       </nav>
 
       {open && (
-        <div id="mobile-nav" className="border-t border-[#e3e8f0] bg-[#f7f9fc] px-6 py-4 md:hidden">
+        <div id="mobile-nav" className="border-t border-[var(--border)] bg-[var(--bg)] px-6 py-4 md:hidden">
           <ul className="flex flex-col">
             {navigation.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="block border-b border-[#f1f5f9] py-3 text-[15px] font-medium text-[#222222]"
+                  className="block border-b border-[#f1f5f9] py-3 text-[15px] font-medium text-[var(--text)]"
                 >
                   {item.label}
                 </a>
@@ -88,7 +88,7 @@ export function SiteHeader() {
           <a
             href="#contact"
             onClick={() => setOpen(false)}
-            className="mt-4 inline-flex w-full items-center justify-center rounded-full bg-[#1e88e5] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#1976d2]"
+            className="mt-4 inline-flex w-full items-center justify-center rounded-full bg-[var(--brand)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[var(--brand-dark)]"
           >
             Start a project
           </a>

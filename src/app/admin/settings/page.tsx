@@ -9,6 +9,7 @@ import { LoginForm } from "@/components/admin/login-form";
 import { LogoutButton } from "@/components/admin/logout-button";
 import { PortfolioManager } from "@/components/admin/portfolio-manager";
 import { SettingsForm } from "@/components/admin/settings-form";
+import { ThemeMedia } from "@/components/admin/theme-media";
 
 export const metadata: Metadata = {
   title: "Site settings",
@@ -98,6 +99,10 @@ export default async function AdminSettingsPage() {
         </div>
 
         <SettingsForm initial={content} />
+
+        <div className="mt-14">
+          <ThemeMedia initial={content} />
+        </div>
 
         <div className="mt-14">
           <h2 className="font-display text-xl font-extrabold uppercase tracking-tight text-[#222222]">

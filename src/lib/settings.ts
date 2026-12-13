@@ -2,6 +2,8 @@ import { asc } from "drizzle-orm";
 import { db } from "@/db";
 import { portfolioItems, siteSettings } from "@/db/schema";
 import {
+  HEX_PATTERN,
+  isImageKey,
   settingDefaults,
   type SettingKey,
   type SiteContent,
@@ -46,10 +48,36 @@ export function sanitizeSettings(
     if (typeof value !== "string") {
       return { ok: false, error: `"${key}" must be text.` };
     }
+
+    // Images arrive as data URLs and are far larger than ordinary settings.
+    if (isImageKey(key)) {
+      const trimmed = value.trim();
+      const limit = 1_500_000;
+      if (trimmed.length > limit) {
+        return { ok: false, error: "That image is too large. Use one under 1 MB." };
+      }
+      const acceptable =
+        trimmed === "" ||
+        trimmed.startsWith("data:image/") ||
+        trimmed.startsWith("https://") ||
+        trimmed.startsWith("http://");
+      if (!acceptable) {
+        return { ok: false, error: `"${key}" must be an image.` };
+      }
+      values[key as SettingKey] = trimmed;
+      continue;
+    }
+
     if (value.length > 4000) {
       return { ok: false, error: `"${key}" is too long.` };
     }
-    values[key as SettingKey] = value.trim();
+
+    const trimmed = value.trim();
+    if (key.startsWith("theme") && trimmed !== "" && !HEX_PATTERN.test(trimmed)) {
+      return { ok: false, error: `"${key}" must be a 6-digit hex colour like #1e88e5.` };
+    }
+
+    values[key as SettingKey] = trimmed;
   }
 
   if (Object.keys(values).length === 0) {

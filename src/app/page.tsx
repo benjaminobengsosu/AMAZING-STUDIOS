@@ -1,4 +1,3 @@
-import Image from "next/image";
 import {
   BrowserFrame,
   MiniSite,
@@ -27,18 +26,18 @@ import { getPortfolio, getSiteContent, safeVariant } from "@/lib/settings";
 export const dynamic = "force-dynamic";
 
 const container = "mx-auto w-full max-w-6xl px-6 lg:px-8";
-const sectionClass = "border-t border-[#e3e8f0] py-20 sm:py-28";
+const sectionClass = "border-t border-[var(--border)] py-20 sm:py-28";
 const eyebrow =
-  "font-mono text-xs font-medium uppercase tracking-[0.18em] text-[#1e88e5]";
+  "font-mono text-xs font-medium uppercase tracking-[0.18em] text-[var(--brand)]";
 const heading =
-  "mt-4 font-display text-3xl font-extrabold uppercase leading-[1.05] tracking-[-0.01em] text-[#222222] sm:text-4xl lg:text-[2.75rem]";
-const headingLight = "font-normal text-[#555555]";
+  "mt-4 font-display text-3xl font-extrabold uppercase leading-[1.05] tracking-[-0.01em] text-[var(--text)] sm:text-4xl lg:text-[2.75rem]";
+const headingLight = "font-normal text-[var(--muted)]";
 const primaryButton =
-  "inline-flex items-center justify-center rounded-full bg-[#1e88e5] px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1976d2] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e88e5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f9fc]";
+  "inline-flex items-center justify-center rounded-full bg-[var(--brand)] px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--brand-dark)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]";
 const secondaryButton =
-  "inline-flex items-center justify-center rounded-full border border-[#cbd5e1] bg-white px-7 py-3.5 text-sm font-semibold text-[#222222] transition hover:border-[#94a3b8] hover:bg-[#f8fafc] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#222222] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f9fc]";
+  "inline-flex items-center justify-center rounded-full border border-[#cbd5e1] bg-white px-7 py-3.5 text-sm font-semibold text-[var(--text)] transition hover:border-[#94a3b8] hover:bg-[#f8fafc] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--text)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]";
 const inlineLink =
-  "font-medium text-[#1e88e5] underline decoration-[#bfdbfe] underline-offset-4 transition hover:text-[#1976d2] hover:decoration-[#1e88e5]";
+  "font-medium text-[var(--brand)] underline decoration-[#bfdbfe] underline-offset-4 transition hover:text-[var(--brand-dark)] hover:decoration-[var(--brand)]";
 
 function CheckIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -74,9 +73,23 @@ export default async function HomePage() {
   const portfolio = await getPortfolio();
 
   return (
-    <div className="min-h-screen bg-[#f7f9fc] text-[#222222]">
+    <div
+      className="min-h-screen bg-[var(--bg)] text-[var(--text)]"
+      style={
+        {
+          "--brand": content.themeAccent,
+          "--brand-dark": content.themeAccentDark,
+          "--bg": content.themeBackground,
+          "--surface": content.themeSurface,
+          "--text": content.themeText,
+          "--muted": content.themeMuted,
+          "--border": content.themeBorder,
+          "--dark": content.themeDark,
+        } as React.CSSProperties
+      }
+    >
       {/* Studio contact bar */}
-      <div className="bg-[#1e88e5] text-white">
+      <div className="bg-[var(--brand)] text-white">
         <div
           className={`${container} flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5 py-2.5 text-xs font-medium`}
         >
@@ -104,11 +117,11 @@ export default async function HomePage() {
             <p className={eyebrow}>
               Web design studio in Ghana &middot; Custom builds &middot; No templates
             </p>
-            <h1 className="mt-5 font-display text-4xl font-extrabold uppercase leading-[1.02] tracking-[-0.02em] text-[#222222] sm:text-5xl lg:text-[3.5rem]">
+            <h1 className="mt-5 font-display text-4xl font-extrabold uppercase leading-[1.02] tracking-[-0.02em] text-[var(--text)] sm:text-5xl lg:text-[3.5rem]">
               {content.heroLine1}
-              <span className="block text-[#1e88e5]">{content.heroLine2}</span>
+              <span className="block text-[var(--brand)]">{content.heroLine2}</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#555555]">
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-[var(--muted)]">
               <RichText text={content.heroBody} />
             </p>
 
@@ -142,23 +155,22 @@ export default async function HomePage() {
 
           <div className="lg:col-span-6">
             <div className="relative">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-[#e3e8f0]">
-                <Image
-                  src="/images/hero-team.jpg"
+              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-[var(--border)]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={content.imageHero ? "/api/image/imageHero" : "/images/hero-team.jpg"}
                   alt="Amazing Studios team reviewing a client website together"
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 560px, 100vw"
-                  className="object-cover"
+                  loading="eager"
+                  className="absolute inset-0 h-full w-full object-cover"
                 />
               </div>
 
-              <div className="relative -mt-16 mx-3 rounded-3xl border border-[#e3e8f0] bg-white p-6 shadow-[0_24px_60px_-24px_rgba(34,34,34,0.18)] sm:p-7">
+              <div className="relative -mt-16 mx-3 rounded-3xl border border-[var(--border)] bg-white p-6 shadow-[0_24px_60px_-24px_rgba(34,34,34,0.18)] sm:p-7">
                 <div className="flex items-center justify-between border-b border-[#f1f5f9] pb-4">
                   <div className="flex items-center gap-3">
                     <StudioMark className="h-9 w-9" />
                     <div>
-                      <p className="font-display text-sm font-bold text-[#222222]">
+                      <p className="font-display text-sm font-bold text-[var(--text)]">
                         {siteConfig.name}
                       </p>
                       <p className="flex items-center gap-1.5 text-xs text-[#2F855A]">
@@ -170,29 +182,29 @@ export default async function HomePage() {
                       </p>
                     </div>
                   </div>
-                  <span className="rounded-full bg-[#f7f9fc] px-3 py-1 font-mono text-[11px] font-medium text-[#6b7280]">
+                  <span className="rounded-full bg-[var(--bg)] px-3 py-1 font-mono text-[11px] font-medium text-[#6b7280]">
                     STUDIO DESK
                   </span>
                 </div>
 
                 <div className="mt-5 space-y-3.5">
-                  <div className="ml-auto max-w-[90%] rounded-2xl rounded-tr-sm bg-[#1e88e5] px-4 py-3.5 text-sm leading-relaxed text-white">
+                  <div className="ml-auto max-w-[90%] rounded-2xl rounded-tr-sm bg-[var(--brand)] px-4 py-3.5 text-sm leading-relaxed text-white">
                     Our old website looks dated and barely brings in leads. Can
                     you redesign and build something credible?
                   </div>
-                  <div className="max-w-[94%] rounded-2xl rounded-tl-sm border border-[#e3e8f0] bg-[#f7f9fc] px-4 py-3.5 text-sm leading-relaxed text-[#222222]">
+                  <div className="max-w-[94%] rounded-2xl rounded-tl-sm border border-[var(--border)] bg-[var(--bg)] px-4 py-3.5 text-sm leading-relaxed text-[var(--text)]">
                     <p>Yes. Here is how we ship a complete rebuild in four weeks:</p>
-                    <ul className="mt-2.5 space-y-1.5 text-xs text-[#555555]">
+                    <ul className="mt-2.5 space-y-1.5 text-xs text-[var(--muted)]">
                       <li className="flex items-center gap-2">
-                        <CheckIcon className="h-3.5 w-3.5 shrink-0 text-[#1e88e5]" />
+                        <CheckIcon className="h-3.5 w-3.5 shrink-0 text-[var(--brand)]" />
                         <span>Week 1: Clear structure and a fixed written quote</span>
                       </li>
                       <li className="flex items-center gap-2">
-                        <CheckIcon className="h-3.5 w-3.5 shrink-0 text-[#1e88e5]" />
+                        <CheckIcon className="h-3.5 w-3.5 shrink-0 text-[var(--brand)]" />
                         <span>Week 2: Custom layout, typography and real copy</span>
                       </li>
                       <li className="flex items-center gap-2">
-                        <CheckIcon className="h-3.5 w-3.5 shrink-0 text-[#1e88e5]" />
+                        <CheckIcon className="h-3.5 w-3.5 shrink-0 text-[var(--brand)]" />
                         <span>Weeks 3-4: Fast code, hardened database and launch</span>
                       </li>
                     </ul>
@@ -206,7 +218,7 @@ export default async function HomePage() {
         {/* Market stats */}
         <section
           aria-label="Why an Amazing Studios website"
-          className="border-y border-[#e3e8f0] bg-[#eef3fa]/65"
+          className="border-y border-[var(--border)] bg-[#eef3fa]/65"
         >
           <div
             className={`${container} grid gap-10 py-12 sm:grid-cols-3 sm:gap-8`}
@@ -216,7 +228,7 @@ export default async function HomePage() {
                 key={stat.value}
                 className="sm:border-l sm:border-[#cbd5e1] sm:pl-6 sm:first:border-l-0 sm:first:pl-0"
               >
-                <p className="font-display text-4xl font-extrabold tracking-tight text-[#1e88e5]">
+                <p className="font-display text-4xl font-extrabold tracking-tight text-[var(--brand)]">
                   {stat.value}
                 </p>
                 <p className="mt-2 text-sm font-medium leading-relaxed text-[#374151]">
@@ -250,10 +262,10 @@ export default async function HomePage() {
                   <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#6b7280]">
                     {solution.kicker}
                   </p>
-                  <h3 className="mt-2.5 font-display text-2xl font-extrabold uppercase tracking-tight text-[#222222]">
+                  <h3 className="mt-2.5 font-display text-2xl font-extrabold uppercase tracking-tight text-[var(--text)]">
                     {solution.title}
                   </h3>
-                  <p className="mt-4 leading-relaxed text-[#555555]">
+                  <p className="mt-4 leading-relaxed text-[var(--muted)]">
                     <RichText text={solution.body} />
                   </p>
                   <a
@@ -277,7 +289,7 @@ export default async function HomePage() {
               <h2 className={heading}>
                 Everything <span className={headingLight}>you need online</span>
               </h2>
-              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#555555]">
+              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">
                 <RichText text="From a sharp company website to a custom web application, we choose the architecture that solves your business problem." />
               </p>
             </div>
@@ -286,15 +298,15 @@ export default async function HomePage() {
               {services.map((service, index) => (
                 <article
                   key={service.title}
-                  className="rounded-2xl border border-[#e3e8f0] bg-white p-7 transition hover:border-[#94a3b8] hover:shadow-[0_12px_30px_-16px_rgba(34,34,34,0.12)]"
+                  className="rounded-2xl border border-[var(--border)] bg-white p-7 transition hover:border-[#94a3b8] hover:shadow-[0_12px_30px_-16px_rgba(34,34,34,0.12)]"
                 >
-                  <span className="inline-flex rounded-full bg-[#e8f1fd] px-3 py-1 font-mono text-xs font-semibold text-[#1e88e5]">
+                  <span className="inline-flex rounded-full bg-[#e8f1fd] px-3 py-1 font-mono text-xs font-semibold text-[var(--brand)]">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="mt-5 font-display text-xl font-bold tracking-tight text-[#222222]">
+                  <h3 className="mt-5 font-display text-xl font-bold tracking-tight text-[var(--text)]">
                     {service.title}
                   </h3>
-                  <p className="mt-3 leading-relaxed text-[#555555]">
+                  <p className="mt-3 leading-relaxed text-[var(--muted)]">
                     {service.description}
                   </p>
                   {service.href && (
@@ -302,7 +314,7 @@ export default async function HomePage() {
                       href={service.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1e88e5] underline decoration-[#bfdbfe] underline-offset-4 transition hover:text-[#1976d2] hover:decoration-[#1976d2]"
+                      className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--brand)] underline decoration-[#bfdbfe] underline-offset-4 transition hover:text-[var(--brand-dark)] hover:decoration-[var(--brand-dark)]"
                     >
                       <span>Open subscriptions</span>
                       <ArrowRightIcon className="h-3.5 w-3.5" />
@@ -317,7 +329,7 @@ export default async function HomePage() {
         {/* Recent builds */}
         <section
           id="builds"
-          className="border-t border-[#e3e8f0] bg-[#eef3fa]/65 py-20 sm:py-28"
+          className="border-t border-[var(--border)] bg-[#eef3fa]/65 py-20 sm:py-28"
         >
           <div className={container}>
             <div className="flex flex-wrap items-end justify-between gap-6">
@@ -326,7 +338,7 @@ export default async function HomePage() {
                 <h2 className={heading}>
                   Work <span className={headingLight}>you can see</span>
                 </h2>
-                <p className="mt-5 text-lg leading-relaxed text-[#555555]">
+                <p className="mt-5 text-lg leading-relaxed text-[var(--muted)]">
                   <RichText text="Real layouts built for Ghanaian businesses — each one designed around how that industry actually wins customers." />
                 </p>
               </div>
@@ -342,13 +354,13 @@ export default async function HomePage() {
                     <MiniSite variant={safeVariant(build.variant)} />
                   </BrowserFrame>
                   <div className="mt-5 border-t border-[#cbd5e1] pt-4">
-                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#1e88e5]">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--brand)]">
                       {build.sector}
                     </p>
-                    <h3 className="mt-2 font-display text-lg font-bold text-[#222222]">
+                    <h3 className="mt-2 font-display text-lg font-bold text-[var(--text)]">
                       {build.name}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#555555]">
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
                       {build.description}
                     </p>
                   </div>
@@ -371,13 +383,13 @@ export default async function HomePage() {
             <div className="mt-14 grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
               {industries.map((item) => (
                 <article key={item.title} className="border-t border-[#cbd5e1] pt-6">
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1e88e5]">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--brand)]">
                     {item.category}
                   </p>
-                  <h3 className="mt-3 text-lg font-semibold text-[#222222]">
+                  <h3 className="mt-3 text-lg font-semibold text-[var(--text)]">
                     {item.title}
                   </h3>
-                  <p className="mt-2 leading-relaxed text-[#555555]">
+                  <p className="mt-2 leading-relaxed text-[var(--muted)]">
                     {item.description}
                   </p>
                 </article>
@@ -389,10 +401,10 @@ export default async function HomePage() {
                 <ResponsiveShowcase url="amafashion.com.gh" />
               </div>
               <div>
-                <h3 className="font-display text-2xl font-extrabold uppercase tracking-tight text-[#222222]">
+                <h3 className="font-display text-2xl font-extrabold uppercase tracking-tight text-[var(--text)]">
                   Responsive on every device
                 </h3>
-                <p className="mt-4 leading-relaxed text-[#555555]">
+                <p className="mt-4 leading-relaxed text-[var(--muted)]">
                   <RichText text="Most of your customers are on a phone. Every site we ship is tested on real mobile devices, tablets and desktops so nothing breaks, nothing overlaps and nothing loads slowly." />
                 </p>
                 <ul className="mt-6 space-y-3">
@@ -426,20 +438,20 @@ export default async function HomePage() {
               {processSteps.map((step, index) => (
                 <li
                   key={step.title}
-                  className="rounded-2xl border border-[#e3e8f0] bg-white p-7"
+                  className="rounded-2xl border border-[var(--border)] bg-white p-7"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-sm font-semibold text-[#1e88e5]">
+                    <span className="font-mono text-sm font-semibold text-[var(--brand)]">
                       0{index + 1}
                     </span>
-                    <span className="rounded-full bg-[#f7f9fc] px-2.5 py-0.5 font-mono text-[11px] text-[#6b7280]">
+                    <span className="rounded-full bg-[var(--bg)] px-2.5 py-0.5 font-mono text-[11px] text-[#6b7280]">
                       {step.timeline}
                     </span>
                   </div>
-                  <h3 className="mt-5 font-display text-xl font-bold tracking-tight text-[#222222]">
+                  <h3 className="mt-5 font-display text-xl font-bold tracking-tight text-[var(--text)]">
                     {step.title}
                   </h3>
-                  <p className="mt-2.5 leading-relaxed text-[#555555]">
+                  <p className="mt-2.5 leading-relaxed text-[var(--muted)]">
                     {step.description}
                   </p>
                 </li>
@@ -451,7 +463,7 @@ export default async function HomePage() {
         {/* Plans and pricing */}
         <section
           id="pricing"
-          className="border-t border-[#e3e8f0] bg-[#eef3fa]/65 py-20 sm:py-28"
+          className="border-t border-[var(--border)] bg-[#eef3fa]/65 py-20 sm:py-28"
         >
           <div className={container}>
             <div className="mx-auto max-w-3xl text-center">
@@ -459,7 +471,7 @@ export default async function HomePage() {
               <h2 className={heading}>
                 Plans <span className={headingLight}>&amp; pricing</span>
               </h2>
-              <p className="mt-5 text-lg leading-relaxed text-[#555555]">
+              <p className="mt-5 text-lg leading-relaxed text-[var(--muted)]">
                 <RichText text="Here at Amazing Studios we price our work plainly. Below is a summary of our website packages; ask us about a deal for your project type." />
               </p>
             </div>
@@ -470,26 +482,26 @@ export default async function HomePage() {
                   key={plan.name}
                   className={`flex flex-col rounded-3xl p-8 text-center ${
                     plan.featured
-                      ? "border-2 border-[#1e88e5] bg-white shadow-[0_24px_60px_-24px_rgba(30,136,229,0.22)]"
-                      : "border border-[#e3e8f0] bg-[#f8fafc]"
+                      ? "border-2 border-[var(--brand)] bg-white shadow-[0_24px_60px_-24px_rgba(30,136,229,0.22)]"
+                      : "border border-[var(--border)] bg-[#f8fafc]"
                   }`}
                 >
                   {plan.badge && (
-                    <span className="mx-auto -mt-11 mb-4 w-fit rounded-full bg-[#1e88e5] px-4 py-1 font-mono text-[11px] font-semibold tracking-[0.14em] text-white">
+                    <span className="mx-auto -mt-11 mb-4 w-fit rounded-full bg-[var(--brand)] px-4 py-1 font-mono text-[11px] font-semibold tracking-[0.14em] text-white">
                       {plan.badge}
                     </span>
                   )}
 
-                  <h3 className="font-display text-xl font-bold text-[#222222]">
+                  <h3 className="font-display text-xl font-bold text-[var(--text)]">
                     {plan.name}
                   </h3>
-                  <p className="mt-4 font-display text-[1.75rem] font-extrabold leading-tight tracking-tight text-[#1e88e5]">
+                  <p className="mt-4 font-display text-[1.75rem] font-extrabold leading-tight tracking-tight text-[var(--brand)]">
                     {plan.price}
                   </p>
                   <p className="mt-1 text-xs font-medium uppercase tracking-[0.12em] text-[#6b7280]">
                     {plan.unit}
                   </p>
-                  <p className="mx-auto mt-4 max-w-[26ch] text-sm leading-relaxed text-[#555555]">
+                  <p className="mx-auto mt-4 max-w-[26ch] text-sm leading-relaxed text-[var(--muted)]">
                     {plan.subtitle}
                   </p>
 
@@ -504,10 +516,10 @@ export default async function HomePage() {
 
                   <a
                     href="#contact"
-                    className={`mt-8 inline-flex items-center justify-center rounded-full px-6 py-3.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e88e5] focus-visible:ring-offset-2 ${
+                    className={`mt-8 inline-flex items-center justify-center rounded-full px-6 py-3.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 ${
                       plan.featured
-                        ? "bg-[#1e88e5] text-white hover:bg-[#1976d2]"
-                        : "border border-[#cbd5e1] bg-white text-[#222222] hover:border-[#94a3b8]"
+                        ? "bg-[var(--brand)] text-white hover:bg-[var(--brand-dark)]"
+                        : "border border-[#cbd5e1] bg-white text-[var(--text)] hover:border-[#94a3b8]"
                     }`}
                   >
                     {plan.ctaLabel}
@@ -516,8 +528,8 @@ export default async function HomePage() {
               ))}
             </div>
 
-            <div className="mt-12 rounded-2xl border border-[#e3e8f0] bg-white p-6 text-center sm:p-8">
-              <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-[#1e88e5]">
+            <div className="mt-12 rounded-2xl border border-[var(--border)] bg-white p-6 text-center sm:p-8">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-[var(--brand)]">
                 Also available
               </p>
               <ul className="mx-auto mt-5 grid max-w-4xl gap-x-10 gap-y-3.5 sm:grid-cols-2 lg:grid-cols-3">
@@ -527,7 +539,7 @@ export default async function HomePage() {
                     className="flex items-baseline justify-between gap-4 border-b border-[#f1f5f9] pb-2.5 text-sm"
                   >
                     <span className="font-medium text-[#374151]">{item.name}</span>
-                    <span className="whitespace-nowrap font-mono text-xs font-semibold text-[#1e88e5]">
+                    <span className="whitespace-nowrap font-mono text-xs font-semibold text-[var(--brand)]">
                       {item.price}
                     </span>
                   </li>
@@ -545,38 +557,38 @@ export default async function HomePage() {
               <h2 className={heading}>
                 How the work <span className={headingLight}>actually happens.</span>
               </h2>
-              <p className="mt-5 leading-relaxed text-[#555555]">
+              <p className="mt-5 leading-relaxed text-[var(--muted)]">
                 <RichText text="Every project is designed, coded and tested by hand before it reaches your customers." />
               </p>
             </div>
 
             <div className="mt-12 grid gap-6 sm:grid-cols-2">
               <figure>
-                <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-[#e3e8f0]">
-                  <Image
-                    src="/images/workspace.jpg"
+                <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-[var(--border)]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={content.imageStudio1 ? "/api/image/imageStudio1" : "/images/workspace.jpg"}
                     alt="Design and development workstation with two monitors"
-                    fill
-                    sizes="(min-width: 640px) 50vw, 100vw"
-                    className="object-cover"
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover"
                   />
                 </div>
-                <figcaption className="mt-3 text-sm text-[#555555]">
+                <figcaption className="mt-3 text-sm text-[var(--muted)]">
                   Design and build happen side by side, so nothing is lost in a handover.
                 </figcaption>
               </figure>
 
               <figure>
-                <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-[#e3e8f0]">
-                  <Image
-                    src="/images/code.jpg"
+                <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-[var(--border)]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={content.imageStudio2 ? "/api/image/imageStudio2" : "/images/code.jpg"}
                     alt="Clean application source code on screen"
-                    fill
-                    sizes="(min-width: 640px) 50vw, 100vw"
-                    className="object-cover"
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover"
                   />
                 </div>
-                <figcaption className="mt-3 text-sm text-[#555555]">
+                <figcaption className="mt-3 text-sm text-[var(--muted)]">
                   Hand-written code, reviewed and tested before every launch.
                 </figcaption>
               </figure>
@@ -585,7 +597,7 @@ export default async function HomePage() {
         </section>
 
         {/* Why us */}
-        <section className="bg-[#0f172a] py-20 text-[#f7f9fc] sm:py-28">
+        <section className="bg-[var(--dark)] py-20 text-[var(--bg)] sm:py-28">
           <div className={`${container} grid gap-14 lg:grid-cols-12`}>
             <div className="lg:col-span-5">
               <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-[#64b5f6]">
@@ -601,7 +613,7 @@ export default async function HomePage() {
               </p>
               <a
                 href="#contact"
-                className="mt-8 inline-flex items-center justify-center rounded-full bg-[#1e88e5] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#1976d2]"
+                className="mt-8 inline-flex items-center justify-center rounded-full bg-[var(--brand)] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[var(--brand-dark)]"
               >
                 Book a discovery call
               </a>
@@ -629,13 +641,13 @@ export default async function HomePage() {
         <section
           id="payments"
           aria-label={content.paymentHeading}
-          className="border-t border-[#e3e8f0] bg-[#eef3fa]/65"
+          className="border-t border-[var(--border)] bg-[#eef3fa]/65"
         >
           <div className={`${container} py-20`}>
             <div className="max-w-3xl">
               <p className={eyebrow}>{content.paymentHeading}</p>
               <h2 className={heading}>{content.paymentTitle}</h2>
-              <p className="mt-5 text-lg leading-relaxed text-[#555555]">
+              <p className="mt-5 text-lg leading-relaxed text-[var(--muted)]">
                 <RichText text={content.paymentIntro} />
               </p>
             </div>
@@ -658,12 +670,12 @@ export default async function HomePage() {
                 .map((method) => (
                   <li
                     key={method.number}
-                    className="rounded-2xl border border-[#e3e8f0] bg-white p-6"
+                    className="rounded-2xl border border-[var(--border)] bg-white p-6"
                   >
-                    <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1e88e5]">
+                    <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--brand)]">
                       {method.provider}
                     </p>
-                    <p className="mt-3 font-display text-2xl font-extrabold tracking-tight text-[#222222]">
+                    <p className="mt-3 font-display text-2xl font-extrabold tracking-tight text-[var(--text)]">
                       {method.number}
                     </p>
                     <a
@@ -675,7 +687,7 @@ export default async function HomePage() {
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#1e88e5] underline decoration-[#bfdbfe] underline-offset-4 transition hover:text-[#1976d2]"
+                      className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[var(--brand)] underline decoration-[#bfdbfe] underline-offset-4 transition hover:text-[var(--brand-dark)]"
                     >
                       <span>Share your receipt on WhatsApp</span>
                       <ArrowRightIcon className="h-3.5 w-3.5" />
@@ -685,7 +697,7 @@ export default async function HomePage() {
             </ul>
 
             {content.paymentNote.trim() !== "" && (
-              <p className="mt-8 max-w-2xl text-sm leading-relaxed text-[#555555]">
+              <p className="mt-8 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
                 <RichText text={content.paymentNote} />
               </p>
             )}
@@ -700,11 +712,11 @@ export default async function HomePage() {
               <h2 className={heading}>
                 Tell us <span className={headingLight}>what you are building</span>
               </h2>
-              <p className="mt-5 text-lg leading-relaxed text-[#555555]">
+              <p className="mt-5 text-lg leading-relaxed text-[var(--muted)]">
                 <RichText text="Share a brief summary and we will reply within one business day with next steps and a time for a free discovery call." />
               </p>
 
-              <dl className="mt-10 space-y-6 border-t border-[#e3e8f0] pt-8">
+              <dl className="mt-10 space-y-6 border-t border-[var(--border)] pt-8">
                 <div>
                   <dt className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#6b7280]">
                     Direct email
@@ -712,7 +724,7 @@ export default async function HomePage() {
                   <dd className="mt-1.5">
                     <a
                       href={`mailto:${content.email}`}
-                      className="font-display text-lg font-semibold text-[#222222] underline decoration-[#94a3b8] underline-offset-4 transition hover:text-[#1e88e5] hover:decoration-[#1e88e5]"
+                      className="font-display text-lg font-semibold text-[var(--text)] underline decoration-[#94a3b8] underline-offset-4 transition hover:text-[var(--brand)] hover:decoration-[var(--brand)]"
                     >
                       {content.email}
                     </a>
@@ -725,7 +737,7 @@ export default async function HomePage() {
                   <dd className="mt-1.5">
                     <a
                       href={`tel:${content.phoneHref}`}
-                      className="font-display text-lg font-semibold text-[#222222] underline decoration-[#94a3b8] underline-offset-4 transition hover:text-[#1e88e5] hover:decoration-[#1e88e5]"
+                      className="font-display text-lg font-semibold text-[var(--text)] underline decoration-[#94a3b8] underline-offset-4 transition hover:text-[var(--brand)] hover:decoration-[var(--brand)]"
                     >
                       {content.phoneDisplay}
                     </a>
@@ -735,7 +747,7 @@ export default async function HomePage() {
                   <dt className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#6b7280]">
                     Response time
                   </dt>
-                  <dd className="mt-1.5 text-lg font-medium text-[#222222]">
+                  <dd className="mt-1.5 text-lg font-medium text-[var(--text)]">
                     Within one business day
                   </dd>
                 </div>
@@ -752,7 +764,7 @@ export default async function HomePage() {
       <WhatsAppButton number={content.whatsappNumber} />
 
       {/* Footer */}
-      <footer className="border-t border-[#e3e8f0] bg-[#0f172a] text-[#94a3b8]">
+      <footer className="border-t border-[var(--border)] bg-[var(--dark)] text-[#94a3b8]">
         <div className={`${container} py-16`}>
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
